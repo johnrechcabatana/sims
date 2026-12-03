@@ -20,8 +20,19 @@ $(document).on("app_ready", function () {
 		return;
 	}
 
-	const route = frappe.get_route() || [];
-	const route_str = frappe.get_route_str() || "";
+	// Guard: on some Frappe versions / first paint, current_route is still null
+	let route = [];
+	try {
+		route = frappe.get_route() || [];
+	} catch (e) {
+		route = [];
+	}
+	if (!Array.isArray(route)) {
+		route = [];
+	}
+
+	// Avoid frappe.get_route_str() when router.current_route is null (throws .join on null)
+	const route_str = route.length ? route.join("/") : "";
 
 	// Redirect only from bare /app or generic Workspaces home
 	const is_generic_home =
