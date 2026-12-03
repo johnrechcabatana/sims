@@ -68,7 +68,7 @@ sims.SGImportItemsPage = class SGImportItemsPage {
 						<b>custom_source</b> — Local / Foreign<br>
 						<b>custom_minimum_stock</b> — ${__('low-stock alert quantity')}<br>
 						<b>opening_qty</b> — ${__('optional; posts stock in if greater than 0')}<br>
-						<b>warehouse</b> — ${__('optional; uses SIMS Settings default warehouse if blank')}
+						<b>warehouse</b> — ${__('optional; uses SIMS Settings Import Opening Warehouse if blank')}
 					</div>
 				</div>
 

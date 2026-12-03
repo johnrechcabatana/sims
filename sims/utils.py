@@ -143,6 +143,7 @@ def classify_transfer_lines(items, threshold=None):
 
 
 def get_item_stock_qty(item_code, warehouse=None):
+	"""Qty at one warehouse, or sum across all warehouses when warehouse is blank."""
 	if warehouse:
 		return flt(frappe.db.get_value("Bin", {"item_code": item_code, "warehouse": warehouse}, "actual_qty") or 0)
 	return flt(
@@ -152,3 +153,36 @@ def get_item_stock_qty(item_code, warehouse=None):
 		)[0][0]
 		or 0
 	)
+
+
+def allocate_qty_from_warehouses(item_code, qty):
+	"""Split qty across warehouses that have stock (largest qty first). Returns [{warehouse, qty}]."""
+	qty = flt(qty)
+	if qty <= 0:
+		return []
+	bins = frappe.db.sql(
+		"""
+		select warehouse, actual_qty
+		from `tabBin`
+		where item_code=%s and actual_qty > 0
+		order by actual_qty desc, warehouse asc
+		""",
+		(item_code,),
+		as_dict=True,
+	)
+	allocations = []
+	remaining = qty
+	for row in bins:
+		if remaining <= 0:
+			break
+		take = min(flt(row.actual_qty), remaining)
+		if take > 0:
+			allocations.append({"warehouse": row.warehouse, "qty": take})
+			remaining = flt(remaining - take)
+	if remaining > 0.0001:
+		frappe.throw(
+			frappe._("Insufficient stock for {0}. Available {1}, requested {2}.").format(
+				item_code, get_item_stock_qty(item_code), qty
+			)
+		)
+	return allocations

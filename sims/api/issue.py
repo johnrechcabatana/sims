@@ -3,7 +3,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, nowdate, cint
 
-from sims.utils import get_settings, get_item_stock_qty
+from sims.utils import get_item_stock_qty, allocate_qty_from_warehouses
 
 
 def _require_sg_role():
@@ -48,18 +48,17 @@ def retrieve_requisition(serial):
 		frappe.throw(_("Requisition {0} not found.").format(serial))
 
 	mr = frappe.get_doc("Material Request", serial)
-	settings = get_settings()
-	warehouse = settings.get("default_warehouse")
 	items = []
 	for row in mr.items:
-		avail = get_item_stock_qty(row.item_code, warehouse or row.warehouse)
+		# Total available across all warehouses
+		avail = get_item_stock_qty(row.item_code)
 		items.append({
 			"item_code": row.item_code,
 			"item_name": row.item_name,
 			"description": row.description,
 			"qty": row.qty,
 			"uom": row.uom,
-			"warehouse": row.warehouse or warehouse,
+			"warehouse": row.warehouse or "",
 			"rate": flt(row.rate),
 			"available_qty": avail,
 			"stock_available": "Yes" if avail >= flt(row.qty) else "No",
@@ -97,9 +96,7 @@ def create_issue(serial, items=None, authority_verified=0):
 	if isinstance(items, str):
 		items = frappe.parse_json(items)
 
-	settings = get_settings()
 	company = mr.company or frappe.db.get_single_value("Global Defaults", "default_company")
-	default_wh = settings.get("default_warehouse")
 
 	# Map override quantities
 	qty_map = {}
@@ -121,28 +118,25 @@ def create_issue(serial, items=None, authority_verified=0):
 		issue_qty = qty_map.get(row.item_code, flt(row.qty))
 		if issue_qty <= 0:
 			continue
-		warehouse = row.warehouse or default_wh
-		if not warehouse:
-			frappe.throw(_("Set Default Warehouse in SIMS Settings before issuing."))
-		avail = get_item_stock_qty(row.item_code, warehouse)
-		if issue_qty > avail:
-			frappe.throw(
-				_("Insufficient stock for {0}. Available {1}, requested {2}.").format(
-					row.item_code, avail, issue_qty
-				)
-			)
-		se.append("items", {
-			"item_code": row.item_code,
-			"qty": issue_qty,
-			"uom": row.uom,
-			"stock_uom": row.stock_uom or row.uom,
-			"s_warehouse": warehouse,
-			"basic_rate": flt(row.rate) or flt(frappe.db.get_value("Item", row.item_code, "valuation_rate")),
-			"material_request": mr.name,
-			"material_request_item": row.name,
-			"transfer_qty": issue_qty,
-			"conversion_factor": 1,
-		})
+		rate = flt(row.rate) or flt(frappe.db.get_value("Item", row.item_code, "valuation_rate"))
+		# Prefer MR warehouse if set and has stock; otherwise pull from any warehouses with qty
+		if row.warehouse and get_item_stock_qty(row.item_code, row.warehouse) >= issue_qty:
+			allocations = [{"warehouse": row.warehouse, "qty": issue_qty}]
+		else:
+			allocations = allocate_qty_from_warehouses(row.item_code, issue_qty)
+		for alloc in allocations:
+			se.append("items", {
+				"item_code": row.item_code,
+				"qty": alloc["qty"],
+				"uom": row.uom,
+				"stock_uom": row.stock_uom or row.uom,
+				"s_warehouse": alloc["warehouse"],
+				"basic_rate": rate,
+				"material_request": mr.name,
+				"material_request_item": row.name,
+				"transfer_qty": alloc["qty"],
+				"conversion_factor": 1,
+			})
 
 	if not se.items:
 		frappe.throw(_("No items to issue."))

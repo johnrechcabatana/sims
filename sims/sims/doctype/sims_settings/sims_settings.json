@@ -62,8 +62,9 @@
   {
    "fieldname": "default_warehouse",
    "fieldtype": "Link",
-   "label": "Default Warehouse",
-   "options": "Warehouse"
+   "label": "Import Opening Warehouse (optional)",
+   "options": "Warehouse",
+   "description": "Only used when CSV import has opening qty but no warehouse column. Cart Avail and issue use total stock across all warehouses."
   },
   {
    "fieldname": "rules_section",

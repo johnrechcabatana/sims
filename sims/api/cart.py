@@ -42,10 +42,9 @@ def get_catalog(search=None, item_group=None, limit=50):
 		order_by="item_name asc",
 	)
 
-	settings = get_settings()
-	warehouse = settings.get("default_warehouse")
 	for item in items:
-		item["available_qty"] = get_item_stock_qty(item.item_code, warehouse)
+		# Sum stock across all warehouses (no default warehouse required)
+		item["available_qty"] = get_item_stock_qty(item.item_code)
 		item["is_low_stock"] = 1 if (
 			cint(item.get("custom_minimum_stock"))
 			and item["available_qty"] <= flt(item.get("custom_minimum_stock"))
@@ -71,7 +70,8 @@ def checkout(items, purpose=None, authority=None):
 	full_name = frappe.db.get_value("User", user, "full_name") or user
 	department = frappe.db.get_value("User", user, "custom_department") or ""
 	company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value("Global Defaults", "default_company")
-	warehouse = settings.get("default_warehouse") or frappe.db.get_single_value("Stock Settings", "default_warehouse")
+	if not company:
+		frappe.throw(_("No Company set. Ask Admin to set Default Company in Global Defaults."))
 
 	mr = frappe.new_doc("Material Request")
 	mr.material_request_type = "Material Issue"
@@ -90,7 +90,12 @@ def checkout(items, purpose=None, authority=None):
 		qty = flt(row.get("qty"))
 		if not item_code or qty <= 0:
 			frappe.throw(_("Invalid cart line: {0}").format(row))
+		if not frappe.db.exists("Item", item_code):
+			frappe.throw(_("Item {0} not found.").format(item_code))
 		item = frappe.get_cached_doc("Item", item_code)
+		if not cint(item.is_stock_item):
+			frappe.throw(_("Item {0} is not a stock item.").format(item_code))
+		# Warehouse left blank — stock is deducted from any warehouse at issue time
 		mr.append("items", {
 			"item_code": item_code,
 			"item_name": item.item_name,
@@ -99,7 +104,6 @@ def checkout(items, purpose=None, authority=None):
 			"uom": item.stock_uom,
 			"stock_uom": item.stock_uom,
 			"schedule_date": nowdate(),
-			"warehouse": warehouse,
 			"rate": flt(item.valuation_rate),
 		})
 

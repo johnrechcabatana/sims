@@ -62,16 +62,17 @@ sims.CartPage = class CartPage {
 		});
 		this.wrapper.on('input', '.sims-search', frappe.utils.debounce(() => this.load_catalog(), 400));
 		this.wrapper.on('click', '.sims-add', (e) => {
-			const code = $(e.currentTarget).data('item');
+			// Use attr() not data() — jQuery data() mangles IDs like 2026.12.03.000001
+			const code = $(e.currentTarget).attr('data-item-code');
 			this.add_to_cart(code);
 		});
 		this.wrapper.on('click', '.sims-remove', (e) => {
-			const code = $(e.currentTarget).data('item');
+			const code = $(e.currentTarget).attr('data-item-code');
 			this.cart = this.cart.filter(r => r.item_code !== code);
 			this.render_cart();
 		});
 		this.wrapper.on('change', '.sims-qty', (e) => {
-			const code = $(e.currentTarget).data('item');
+			const code = $(e.currentTarget).attr('data-item-code');
 			const qty = parseFloat($(e.currentTarget).val() || 0);
 			const row = this.cart.find(r => r.item_code === code);
 			if (row) row.qty = qty;
@@ -88,37 +89,54 @@ sims.CartPage = class CartPage {
 			callback: (r) => {
 				this.items = r.message || [];
 				this.render_catalog();
+			},
+			error: () => {
+				frappe.msgprint({
+					title: __('Catalog error'),
+					indicator: 'red',
+					message: __('Could not load items. Check that your user has Role Profile <b>SIMS Client</b> and that stock Items exist.')
+				});
 			}
 		});
 	}
 
 	render_catalog() {
-		const html = (this.items || []).map(item => `
+		const html = (this.items || []).map(item => {
+			const code = item.item_code || item.name;
+			return `
 			<div class="sims-item-card">
 				<div class="sims-item-img">${item.image ? `<img src="${item.image}">` : ''}</div>
 				<div class="sims-item-body">
-					<div class="sims-item-title">${frappe.utils.escape_html(item.item_name || item.item_code)}</div>
-					<div class="text-muted small">${frappe.utils.escape_html(item.item_code)}
+					<div class="sims-item-title">${frappe.utils.escape_html(item.item_name || code)}</div>
+					<div class="text-muted small">${frappe.utils.escape_html(code)}
 						${item.custom_part_number ? ' | ' + frappe.utils.escape_html(item.custom_part_number) : ''}
 					</div>
-					<div class="small">${__('Avail')}: <b>${item.available_qty}</b> ${frappe.utils.escape_html(item.stock_uom || '')}
+					<div class="small">${__('Avail (all warehouses)')}: <b>${item.available_qty}</b> ${frappe.utils.escape_html(item.stock_uom || '')}
 						${item.is_low_stock ? ' <span class="indicator-pill red">' + __('Low Stock') + '</span>' : ''}
 					</div>
 					<div class="small">${__('Unit Value')}: ${format_currency(item.valuation_rate || 0)}</div>
-					<button class="btn btn-xs btn-primary sims-add" data-item="${frappe.utils.escape_html(item.item_code)}">${__('Add')}</button>
+					<button class="btn btn-xs btn-primary sims-add" type="button" data-item-code="${frappe.utils.escape_html(code)}">${__('Add')}</button>
 				</div>
-			</div>
-		`).join('') || `<div class="text-muted">${__('No items found')}</div>`;
+			</div>`;
+		}).join('') || `<div class="text-muted">${__('No items found. Create stock Items first (Maintain Stock checked).')}</div>`;
 		this.wrapper.find('.sims-catalog').html(html);
 	}
 
 	add_to_cart(item_code) {
-		const item = (this.items || []).find(i => i.item_code === item_code);
-		if (!item) return;
-		let row = this.cart.find(r => r.item_code === item_code);
+		if (!item_code) {
+			frappe.show_alert({ message: __('Missing item code'), indicator: 'red' });
+			return;
+		}
+		const item = (this.items || []).find(i => i.item_code === item_code || i.name === item_code);
+		if (!item) {
+			frappe.show_alert({ message: __('Item not found in catalog'), indicator: 'orange' });
+			return;
+		}
+		const code = item.item_code || item.name;
+		let row = this.cart.find(r => r.item_code === code);
 		if (row) row.qty += 1;
 		else this.cart.push({
-			item_code: item.item_code,
+			item_code: code,
 			item_name: item.item_name,
 			qty: 1,
 			uom: item.stock_uom,
@@ -129,6 +147,7 @@ sims.CartPage = class CartPage {
 			this.cart = this.cart.slice(0, 40);
 		}
 		this.render_cart();
+		frappe.show_alert({ message: __('Added {0}', [item.item_name || code]), indicator: 'green' });
 	}
 
 	render_cart() {
@@ -136,8 +155,8 @@ sims.CartPage = class CartPage {
 		const html = this.cart.map(r => `
 			<div class="sims-cart-row">
 				<div><b>${frappe.utils.escape_html(r.item_code)}</b><br><span class="small">${frappe.utils.escape_html(r.item_name || '')}</span></div>
-				<input type="number" min="0.01" step="1" class="form-control sims-qty" data-item="${frappe.utils.escape_html(r.item_code)}" value="${r.qty}">
-				<button class="btn btn-xs btn-danger sims-remove" data-item="${frappe.utils.escape_html(r.item_code)}">×</button>
+				<input type="number" min="0.01" step="1" class="form-control sims-qty" data-item-code="${frappe.utils.escape_html(r.item_code)}" value="${r.qty}">
+				<button class="btn btn-xs btn-danger sims-remove" type="button" data-item-code="${frappe.utils.escape_html(r.item_code)}">×</button>
 			</div>
 		`).join('') || `<div class="text-muted">${__('Cart is empty')}</div>`;
 		this.wrapper.find('.sims-cart-lines').html(html);
