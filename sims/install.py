@@ -15,7 +15,7 @@ SIMS_ROLES = [
 PERM_MATRIX = {
 	"Material Request": {
 		"SIMS Client": dict(read=1, write=1, create=1, delete=0, submit=1, cancel=0, amend=0, print=1, email=0, report=1, export=1),
-		"Supply Group Operator": dict(read=1, write=1, create=0, delete=0, submit=0, cancel=0, amend=0, print=1, email=0, report=1, export=1),
+		"Supply Group Operator": dict(read=1, write=1, create=1, delete=0, submit=1, cancel=0, amend=0, print=1, email=0, report=1, export=1),
 		"Commander User": dict(read=1, write=0, create=0, delete=0, submit=0, cancel=0, amend=0, print=1, email=0, report=1, export=1),
 		"SIMS Admin": dict(read=1, write=1, create=1, delete=1, submit=1, cancel=1, amend=1, print=1, email=1, report=1, export=1),
 	},
@@ -38,15 +38,21 @@ PERM_MATRIX = {
 		"SIMS Admin": dict(read=1, write=1, create=1, delete=1),
 	},
 	"Item Price": {
+		"SIMS Client": dict(read=1),
 		"Supply Group Operator": dict(read=1, write=1, create=1, delete=0),
+		"Commander User": dict(read=1),
 		"SIMS Admin": dict(read=1, write=1, create=1, delete=1),
 	},
 	"Price List": {
+		"SIMS Client": dict(read=1),
 		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
 		"SIMS Admin": dict(read=1),
 	},
 	"UOM": {
+		"SIMS Client": dict(read=1),
 		"Supply Group Operator": dict(read=1, write=1, create=1),
+		"Commander User": dict(read=1),
 		"SIMS Admin": dict(read=1, write=1, create=1),
 	},
 	"Warehouse": {
@@ -66,6 +72,77 @@ PERM_MATRIX = {
 		"Supply Group Operator": dict(read=1, report=1, export=1),
 		"Commander User": dict(read=1, report=1, export=1),
 		"SIMS Admin": dict(read=1, report=1, export=1),
+	},
+	# Required when saving/submitting Material Request / Stock Entry
+	"Stock Settings": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1, write=1),
+	},
+	"Company": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"Global Defaults": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"Stock Entry Type": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"Brand": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1, write=1, create=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1, write=1, create=1),
+	},
+	"Currency": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"UOM Conversion Factor": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"Print Format": {
+		"SIMS Client": dict(read=1, print=1),
+		"Supply Group Operator": dict(read=1, print=1),
+		"Commander User": dict(read=1, print=1),
+		"SIMS Admin": dict(read=1, print=1, write=1),
+	},
+	"Letter Head": {
+		"SIMS Client": dict(read=1),
+		"Supply Group Operator": dict(read=1),
+		"Commander User": dict(read=1),
+		"SIMS Admin": dict(read=1),
+	},
+	"Batch": {
+		"Supply Group Operator": dict(read=1, write=1, create=1),
+		"SIMS Admin": dict(read=1, write=1, create=1),
+		"Commander User": dict(read=1),
+	},
+	"Serial No": {
+		"Supply Group Operator": dict(read=1, write=1, create=1),
+		"SIMS Admin": dict(read=1, write=1, create=1),
+		"Commander User": dict(read=1),
+	},
+	"Notification Log": {
+		"SIMS Client": dict(read=1, write=1),
+		"Supply Group Operator": dict(read=1, write=1),
+		"Commander User": dict(read=1, write=1),
+		"SIMS Admin": dict(read=1, write=1),
 	},
 	"User": {
 		# Own-profile access so each role can open My Settings → Change Password

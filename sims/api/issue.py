@@ -3,7 +3,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, nowdate, cint
 
-from sims.utils import get_item_stock_qty, allocate_qty_from_warehouses
+from sims.utils import get_item_stock_qty
 
 
 def _require_sg_role():
@@ -123,6 +123,8 @@ def create_issue(serial, items=None, authority_verified=0):
 		if row.warehouse and get_item_stock_qty(row.item_code, row.warehouse) >= issue_qty:
 			allocations = [{"warehouse": row.warehouse, "qty": issue_qty}]
 		else:
+			from sims.utils import allocate_qty_from_warehouses
+
 			allocations = allocate_qty_from_warehouses(row.item_code, issue_qty)
 		for alloc in allocations:
 			se.append("items", {
