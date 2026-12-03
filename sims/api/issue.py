@@ -134,6 +134,7 @@ def create_issue(serial, items=None, authority_verified=0):
 				"stock_uom": row.stock_uom or row.uom,
 				"s_warehouse": alloc["warehouse"],
 				"basic_rate": rate,
+				"allow_zero_valuation_rate": 1,
 				"material_request": mr.name,
 				"material_request_item": row.name,
 				"transfer_qty": alloc["qty"],
@@ -157,6 +158,9 @@ def create_issue(serial, items=None, authority_verified=0):
 def validate_stock_entry(doc, method=None):
 	if doc.purpose != "Material Issue":
 		return
+	# Always allow zero valuation on Material Issue (common for free issue / no rate)
+	for row in doc.items:
+		row.allow_zero_valuation_rate = 1
 	# Negative stock prevention for SIMS issues
 	for row in doc.items:
 		if not row.s_warehouse or not row.item_code:
