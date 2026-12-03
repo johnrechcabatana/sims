@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-03 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entity_section",
+  "entity_name",
+  "division",
+  "office",
+  "column_break_entity",
+  "responsibility_center_code",
+  "fund_cluster",
+  "default_warehouse",
+  "rules_section",
+  "itr_ptr_threshold",
+  "validity_working_days",
+  "near_expiry_working_days",
+  "max_requisition_lines",
+  "column_break_rules",
+  "left_logo",
+  "right_logo"
+ ],
+ "fields": [
+  {
+   "fieldname": "entity_section",
+   "fieldtype": "Section Break",
+   "label": "Entity / Form Header"
+  },
+  {
+   "fieldname": "entity_name",
+   "fieldtype": "Data",
+   "label": "Entity Name",
+   "default": "Supply Group, Logistics Support Command, AFP"
+  },
+  {
+   "fieldname": "division",
+   "fieldtype": "Data",
+   "label": "Division"
+  },
+  {
+   "fieldname": "office",
+   "fieldtype": "Data",
+   "label": "Office"
+  },
+  {
+   "fieldname": "column_break_entity",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsibility_center_code",
+   "fieldtype": "Data",
+   "label": "Responsibility Center Code"
+  },
+  {
+   "fieldname": "fund_cluster",
+   "fieldtype": "Data",
+   "label": "Fund Cluster",
+   "default": "01"
+  },
+  {
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "rules_section",
+   "fieldtype": "Section Break",
+   "label": "Business Rules"
+  },
+  {
+   "fieldname": "itr_ptr_threshold",
+   "fieldtype": "Currency",
+   "label": "ITR/PTR Threshold",
+   "default": "50000"
+  },
+  {
+   "fieldname": "validity_working_days",
+   "fieldtype": "Int",
+   "label": "Validity Working Days",
+   "default": "65"
+  },
+  {
+   "fieldname": "near_expiry_working_days",
+   "fieldtype": "Int",
+   "label": "Near Expiry Working Days",
+   "default": "10"
+  },
+  {
+   "fieldname": "max_requisition_lines",
+   "fieldtype": "Int",
+   "label": "Max Requisition Lines",
+   "default": "40"
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "left_logo",
+   "fieldtype": "Attach Image",
+   "label": "Left Logo"
+  },
+  {
+   "fieldname": "right_logo",
+   "fieldtype": "Attach Image",
+   "label": "Right Logo"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Sims",
+ "name": "SIMS Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "SIMS Admin",
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Supply Group Operator",
+   "read": 1
+  },
+  {
+   "role": "Commander User",
+   "read": 1
+  },
+  {
+   "role": "SIMS Client",
+   "read": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

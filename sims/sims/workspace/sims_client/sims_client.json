@@ -1,0 +1,121 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"5ecefd1283\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SIMS Client</b></span>\", \"col\": 12}}, {\"id\": \"1d824ddf0b\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"dcf72b19b1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cart Requisition\", \"col\": 3}}, {\"id\": \"0640ef47fd\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Requisitions\", \"col\": 3}}, {\"id\": \"17beb0772a\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item Catalog\", \"col\": 3}}, {\"id\": \"c0b441f8a0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"042ee57717\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"71eb63a237\", \"type\": \"card\", \"data\": {\"card_name\": \"Prints / Documents\", \"col\": 4}}]",
+ "creation": "2026-12-03 00:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "retail",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "SIMS Client",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cart Requisition",
+   "link_count": 0,
+   "link_to": "sims-cart",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "My Requisitions",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Catalog",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Prints / Documents",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Material Request",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-03 13:59:53.801672",
+ "modified_by": "Administrator",
+ "module": "Sims",
+ "name": "SIMS Client",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "SIMS Client"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 11.0,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Cart Requisition",
+   "link_to": "sims-cart",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "My Requisitions",
+   "link_to": "Material Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Item Catalog",
+   "link_to": "Item",
+   "type": "DocType"
+  }
+ ],
+ "title": "SIMS Client"
+}

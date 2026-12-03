@@ -1,0 +1,213 @@
+{
+ "charts": [
+  {
+   "chart_name": "SIMS Requisition by Status",
+   "label": "SIMS Requisition by Status"
+  },
+  {
+   "chart_name": "SIMS Requisition Validity",
+   "label": "SIMS Requisition Validity"
+  },
+  {
+   "chart_name": "SIMS Issuances Over Time",
+   "label": "SIMS Issuances Over Time"
+  }
+ ],
+ "content": "[{\"id\": \"3779ac0de0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Commander</b></span>\", \"col\": 12}}, {\"id\": \"8d66a55584\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Report Charts</span>\", \"col\": 12}}, {\"id\": \"6fc6d24665\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SIMS Requisition by Status\", \"col\": 6}}, {\"id\": \"719799d69d\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SIMS Requisition Validity\", \"col\": 6}}, {\"id\": \"9cfd3b4b26\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SIMS Issuances Over Time\", \"col\": 12}}, {\"id\": \"582aca07d2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"d5f585172e\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\">Shortcuts & Reports</span>\", \"col\": 12}}, {\"id\": \"e7fa0c474d\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Commander Dashboard\", \"col\": 3}}, {\"id\": \"3dae6a7a40\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Requisitions\", \"col\": 3}}, {\"id\": \"e9dff577db\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inventory\", \"col\": 3}}, {\"id\": \"2726b8904c\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issuances\", \"col\": 3}}, {\"id\": \"76491040a1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Low Stock\", \"col\": 3}}, {\"id\": \"4798f4c187\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inventory Balances\", \"col\": 3}}, {\"id\": \"e45a6cda6d\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issuance History\", \"col\": 3}}, {\"id\": \"6ae6f7bc7c\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Movement\", \"col\": 3}}, {\"id\": \"872a94001d\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fd9380c8b9\", \"type\": \"card\", \"data\": {\"card_name\": \"Monitoring\", \"col\": 4}}, {\"id\": \"0d6755f747\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-03 00:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "dashboard-list",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Commander",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Monitoring",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Commander Dashboard",
+   "link_count": 0,
+   "link_to": "commanders-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Requisitions",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inventory",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Issuances",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Low Stock",
+   "link_count": 0,
+   "link_to": "SIMS Low Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Inventory Balances",
+   "link_count": 0,
+   "link_to": "SIMS Inventory Balances",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Stock Movement",
+   "link_count": 0,
+   "link_to": "SIMS Stock Movement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Issuance History",
+   "link_count": 0,
+   "link_to": "SIMS Issuance History",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-03 13:59:53.184895",
+ "modified_by": "Administrator",
+ "module": "Sims",
+ "name": "Commander",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Commander User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 13.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Commander Dashboard",
+   "link_to": "commanders-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Requisitions",
+   "link_to": "Material Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Inventory",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Issuances",
+   "link_to": "Stock Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Low Stock",
+   "link_to": "SIMS Low Stock",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Inventory Balances",
+   "link_to": "SIMS Inventory Balances",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Issuance History",
+   "link_to": "SIMS Issuance History",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Stock Movement",
+   "link_to": "SIMS Stock Movement",
+   "type": "Report"
+  }
+ ],
+ "title": "Commander"
+}

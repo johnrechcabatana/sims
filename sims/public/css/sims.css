@@ -1,0 +1,14 @@
+
+.sims-cart-app .sims-catalog { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+.sims-item-card { border:1px solid #d7e0ea; border-radius:8px; padding:10px; background:#fff; min-height:160px; }
+.sims-item-img img { max-width:100%; max-height:80px; object-fit:contain; }
+.sims-item-title { font-weight:600; color:#072b61; margin-bottom:4px; }
+.sims-cart-row { display:grid; grid-template-columns: 1fr 70px 28px; gap:6px; align-items:center; padding:6px 0; border-bottom:1px solid #eee; }
+.sims-kpi-row { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin-top:12px; }
+.sims-kpi { background:#072b61; color:#fff; border-radius:8px; padding:14px; }
+.sims-kpi-label { font-size:11px; opacity:.85; text-transform:uppercase; }
+.sims-kpi-value { font-size:22px; font-weight:700; margin-top:4px; }
+.sims-panel { border:1px solid #d7e0ea; border-radius:8px; padding:14px; background:#fff; }
+.sims-req-row { padding:6px 0; border-bottom:1px solid #f0f0f0; }
+.sims-import-app .sims-import-actions .btn { min-width: 140px; }
+.sims-import-app ol { color:#374151; }

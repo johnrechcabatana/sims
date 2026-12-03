@@ -1,0 +1,260 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"8e378ab711\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Supply Group</b></span>\", \"col\": 12}}, {\"id\": \"f44b61cfe7\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"8fd68bd2f4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issue Desk\", \"col\": 3}}, {\"id\": \"83ef3efc82\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Requisitions\", \"col\": 3}}, {\"id\": \"150cf9522a\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Item Master\", \"col\": 3}}, {\"id\": \"impitems001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Import Items\", \"col\": 3}}, {\"id\": \"f61b9706c9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Entries\", \"col\": 3}}, {\"id\": \"a2634cb401\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Low Stock\", \"col\": 3}}, {\"id\": \"5e669fafad\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inventory Balances\", \"col\": 3}}, {\"id\": \"4436775b34\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Movement\", \"col\": 3}}, {\"id\": \"4ecb29ace9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issuance History\", \"col\": 3}}, {\"id\": \"2a885bd40f\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"2b97578f46\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"e493c112a9\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"35fa0a27a7\", \"type\": \"card\", \"data\": {\"card_name\": \"Configuration\", \"col\": 4}}]",
+ "creation": "2026-12-03 00:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "stock",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Supply Group",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Issue Desk",
+   "link_count": 0,
+   "link_to": "sg-issue",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Requisitions",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Master",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Import Items",
+   "link_count": 0,
+   "link_to": "sg-import-items",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Entries",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Low Stock",
+   "link_count": 0,
+   "link_to": "SIMS Low Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Inventory Balances",
+   "link_count": 0,
+   "link_to": "SIMS Inventory Balances",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Stock Movement",
+   "link_count": 0,
+   "link_to": "SIMS Stock Movement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Issuance History",
+   "link_count": 0,
+   "link_to": "SIMS Issuance History",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Configuration",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SIMS Settings",
+   "link_count": 0,
+   "link_to": "SIMS Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Group",
+   "link_count": 0,
+   "link_to": "Item Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-03 13:59:53.833140",
+ "modified_by": "Administrator",
+ "module": "Sims",
+ "name": "Supply Group",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Supply Group Operator"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 12.0,
+ "shortcuts": [
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Issue Desk",
+   "link_to": "sg-issue",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Requisitions",
+   "link_to": "Material Request",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Item Master",
+   "link_to": "Item",
+   "type": "DocType"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Import Items",
+   "link_to": "sg-import-items",
+   "type": "Page"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Stock Entries",
+   "link_to": "Stock Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "",
+   "label": "Low Stock",
+   "link_to": "SIMS Low Stock",
+   "type": "Report"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Inventory Balances",
+   "link_to": "SIMS Inventory Balances",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Stock Movement",
+   "link_to": "SIMS Stock Movement",
+   "type": "Report"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Issuance History",
+   "link_to": "SIMS Issuance History",
+   "type": "Report"
+  }
+ ],
+ "title": "Supply Group"
+}

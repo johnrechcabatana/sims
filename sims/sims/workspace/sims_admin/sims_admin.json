@@ -1,0 +1,335 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"8dc3e09d88\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>SIMS Admin</b></span>\", \"col\": 12}}, {\"id\": \"13ac84e396\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ffce00789c\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Users\", \"col\": 3}}, {\"id\": \"7cf657c78f\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Role Profile\", \"col\": 3}}, {\"id\": \"4929c19ed4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Roles\", \"col\": 3}}, {\"id\": \"4f3c87f30b\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SIMS Settings\", \"col\": 3}}, {\"id\": \"c7a3f76f2b\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Signatories\", \"col\": 3}}, {\"id\": \"78c5b209db\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Cart\", \"col\": 3}}, {\"id\": \"d080ea03c7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issue Desk\", \"col\": 3}}, {\"id\": \"1e13f2be53\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Commander Dashboard\", \"col\": 3}}, {\"id\": \"15531d29d9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activity Log\", \"col\": 3}}, {\"id\": \"d92a790051\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"67809878d0\", \"type\": \"card\", \"data\": {\"card_name\": \"User Administration\", \"col\": 4}}, {\"id\": \"821fdd7935\", \"type\": \"card\", \"data\": {\"card_name\": \"SIMS Configuration\", \"col\": 4}}, {\"id\": \"827ab9d2fb\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"2fd870a312\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports & Audit\", \"col\": 4}}]",
+ "creation": "2026-12-03 00:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "setting",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "SIMS Admin",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "User Administration",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Users",
+   "link_count": 0,
+   "link_to": "User",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Role Profile",
+   "link_count": 0,
+   "link_to": "Role Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Roles",
+   "link_count": 0,
+   "link_to": "Role",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SIMS Configuration",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SIMS Settings",
+   "link_count": 0,
+   "link_to": "SIMS Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SIMS Signatory",
+   "link_count": 0,
+   "link_to": "SIMS Signatory",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse",
+   "link_count": 0,
+   "link_to": "Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item Group",
+   "link_count": 0,
+   "link_to": "Item Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cart Requisition",
+   "link_count": 0,
+   "link_to": "sims-cart",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Issue Desk",
+   "link_count": 0,
+   "link_to": "sg-issue",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Commander Dashboard",
+   "link_count": 0,
+   "link_to": "commanders-dashboard",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Material Request",
+   "link_count": 0,
+   "link_to": "Material Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Item",
+   "link_count": 0,
+   "link_to": "Item",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock Entry",
+   "link_count": 0,
+   "link_to": "Stock Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports & Audit",
+   "link_count": 0,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Low Stock",
+   "link_count": 0,
+   "link_to": "SIMS Low Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Inventory Balances",
+   "link_count": 0,
+   "link_to": "SIMS Inventory Balances",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Stock Movement",
+   "link_count": 0,
+   "link_to": "SIMS Stock Movement",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "SIMS Issuance History",
+   "link_count": 0,
+   "link_to": "SIMS Issuance History",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Activity Log",
+   "link_count": 0,
+   "link_to": "Activity Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-03 13:59:52.276471",
+ "modified_by": "Administrator",
+ "module": "Sims",
+ "name": "SIMS Admin",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "SIMS Admin"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 10.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "List",
+   "label": "Users",
+   "link_to": "User",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Role Profile",
+   "link_to": "Role Profile",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Roles",
+   "link_to": "Role",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "SIMS Settings",
+   "link_to": "SIMS Settings",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Signatories",
+   "link_to": "SIMS Signatory",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Cart",
+   "link_to": "sims-cart",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "",
+   "label": "Issue Desk",
+   "link_to": "sg-issue",
+   "type": "Page"
+  },
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Commander Dashboard",
+   "link_to": "commanders-dashboard",
+   "type": "Page"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "label": "Activity Log",
+   "link_to": "Activity Log",
+   "type": "DocType"
+  }
+ ],
+ "title": "SIMS Admin"
+}
